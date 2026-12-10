@@ -87,11 +87,8 @@ sequentially rather than in the nested way of Appendix A; the revised numbers co
 
 Please cite the manuscript above and the archived software release:
 
-> D. Roy, PDS-QI: code and data, Zenodo (2026). Use the DOI of the release you used; version 2.0.0 is
-> [doi:10.5281/zenodo.23984936](https://doi.org/10.5281/zenodo.23984936).
-
-Version 2.1.0 adds the analytic Class II construction, the degeneracy check and the measurement
-budget. Each release has its own record on Zenodo.
+> D. Roy, PDS-QI: code and data, version 2.1.0, Zenodo (2026). The DOI is given on the GitHub
+> release page and in `CITATION.cff`.
 
 ## License
 

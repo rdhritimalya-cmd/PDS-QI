@@ -88,10 +88,14 @@ def main():
     print(f"{'state':>5} {'E/h2':>6} {'Var C':>8} {'<C>':>7} | {'A: sets':>7} {'err@4000':>8} {'shots(err=10)':>13}"
           f" | {'B: sets':>7} {'err@4000':>8} {'shots(err=10)':>13}")
     rows = []
+    shares = []
     for k, psi in enumerate(psis):
         mC = float(psi @ C2e @ psi); vC = float(psi @ C2e @ C2e @ psi) - mC ** 2
         # (A) separate
-        sA2 = group_sigma2(opC2, psi, gC2) + 4 * mC ** 2 * group_sigma2(opC, psi, gC)
+        s2_second = group_sigma2(opC2, psi, gC2)
+        s2_first = 4 * mC ** 2 * group_sigma2(opC, psi, gC)
+        sA2 = s2_second + s2_first
+        shares.append((k, s2_first / sA2))
         setsA = len(gC) + len(gC2)
         # (B) centred at c = <C>
         D = C2e.shape[0]
@@ -105,6 +109,10 @@ def main():
         rows.append((k, e[k], vC, mC, setsA, errA, shotsA, setsB, errB, shotsB))
         print(f"{k:>5} {e[k]:>6.2f} {vC:>8.2f} {mC:>7.2f} | {setsA:>7} {errA:>8.2f} {shotsA:>13.3g}"
               f" | {setsB:>7} {errB:>8.2f} {shotsB:>13.3g}")
+    print("share of the first-moment term in the separate-moment variance, and shot ratio A/B:")
+    for (k, sh), row in zip(shares, rows):
+        print(f"  state {k}: E/h2 = {row[1]:5.1f}, Var C = {max(row[2],0):6.1f}, first-moment share = {sh:.2f},"
+              f" shots(A)/shots(B) = {row[6]/row[9]:.1f}")
     r = np.array([x[1:] for x in rows])
     pure = r[:, 1] < 1e-6
     print(f"pure states:  median error at 4000 shots/setting  A {np.median(r[pure,4]):.1f}  B {np.median(r[pure,7]):.1f};"

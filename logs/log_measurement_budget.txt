@@ -3,13 +3,24 @@ state   E/h2    Var C     <C> | A: sets err@4000 shots(err=10) | B: sets err@400
     0  -0.00   240.00   30.00 |      80    19.25      1.19e+06 |      80     3.82      4.66e+04
     1   0.00     0.00   54.00 |      80    37.68      4.54e+06 |      80    17.27      9.55e+05
     2   0.00   215.04   45.60 |      80    27.77      2.47e+06 |      80     9.59      2.94e+05
-    3   0.00     0.00   54.00 |      80    34.90       3.9e+06 |      80    15.49      7.68e+05
-    4   0.00    -0.00   54.00 |      80    32.84      3.45e+06 |      80    14.63      6.85e+05
+    3   0.00    -0.00   54.00 |      80    34.90       3.9e+06 |      80    15.49      7.68e+05
+    4   0.00     0.00   54.00 |      80    32.84      3.45e+06 |      80    14.63      6.85e+05
     5   4.00     0.00   24.00 |      80    22.09      1.56e+06 |      80     5.15      8.49e+04
-    6  15.00    -0.00   24.00 |      80    21.04      1.42e+06 |      80     4.83      7.47e+04
-    7  15.00    -0.00   24.00 |      80    22.77      1.66e+06 |      80     5.05      8.17e+04
+    6  15.00     0.00   24.00 |      80    21.04      1.42e+06 |      80     4.83      7.47e+04
+    7  15.00     0.00   24.00 |      80    22.77      1.66e+06 |      80     5.05      8.17e+04
     8  15.00     0.00   24.00 |      80    16.20       8.4e+05 |      80     4.55      6.61e+04
     9  25.00    51.84    2.40 |      80    16.80      9.03e+05 |      80    15.38      7.57e+05
+share of the first-moment term in the separate-moment variance, and shot ratio A/B:
+  state 0: E/h2 =  -0.0, Var C =  240.0, first-moment share = 0.48, shots(A)/shots(B) = 25.4
+  state 1: E/h2 =   0.0, Var C =    0.0, first-moment share = 0.79, shots(A)/shots(B) = 4.8
+  state 2: E/h2 =   0.0, Var C =  215.0, first-moment share = 0.69, shots(A)/shots(B) = 8.4
+  state 3: E/h2 =   0.0, Var C =    0.0, first-moment share = 0.79, shots(A)/shots(B) = 5.1
+  state 4: E/h2 =   0.0, Var C =    0.0, first-moment share = 0.78, shots(A)/shots(B) = 5.0
+  state 5: E/h2 =   4.0, Var C =    0.0, first-moment share = 0.44, shots(A)/shots(B) = 18.4
+  state 6: E/h2 =  15.0, Var C =    0.0, first-moment share = 0.42, shots(A)/shots(B) = 19.0
+  state 7: E/h2 =  15.0, Var C =    0.0, first-moment share = 0.43, shots(A)/shots(B) = 20.3
+  state 8: E/h2 =  15.0, Var C =    0.0, first-moment share = 0.36, shots(A)/shots(B) = 12.7
+  state 9: E/h2 =  25.0, Var C =   51.8, first-moment share = 0.01, shots(A)/shots(B) = 1.2
 pure states:  median error at 4000 shots/setting  A 22.8  B 5.2;  median total shots for error 10  A 1.66e+06  B 8.49e+04
 LaTeX rows: E/h2 & L & Var & <C> & err_A & err_B & shots_A & shots_B
   -0 & 0 & 240 & 30.0 & 19.3 & 3.8 & 1.2e+06 & 4.7e+04 \\

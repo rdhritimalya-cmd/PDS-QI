@@ -6,6 +6,8 @@ threefold level at E/h2 = 15) this script checks:
  (1) n_d restricted to each degenerate window has distinct eigenvalues, so the whole-window
      sequential refinement (L^2, C2, n_d) equals the nested U(5) reading (L^2, n_d, C2);
  (2) the sequential states differ from the nested SU(3) reading in the fivefold level;
+ (1b) n_d does not commute with the level projector P, but P n_d P and P L^2 P commute; the
+     eigenvectors of P n_d P have definite L but not, in general, definite n_d;
  (3) for eigenvectors v of the restricted operator P C2 P, Var_v C2 = ||(1-P) C2 v||^2, and in the
      fivefold level one such vector has Var = 51.84, so diagonalizing C2 inside a window does not by
      itself certify purity.
@@ -49,6 +51,13 @@ def main():
             print(f"  Var C2 of sequential states: {np.round(np.maximum(vs, 0), 2)},  L = {b.Ls(S)}")
             print(f"  eigenvectors of P C2 P: Var C2 = {np.round(np.maximum(vc, 0), 2)};"
                   f"  ||(1-P) C2 v||^2 = {np.round(res, 2)}")
+            Sn = W @ np.linalg.eigh(W.T @ b.nd @ W)[1]
+            vn, _ = var(b.nd, Sn)
+            com_nd = np.linalg.norm(b.nd @ P - P @ b.nd)
+            com_res = np.linalg.norm(P @ b.nd @ P @ b.L2 @ P - P @ b.L2 @ P @ b.nd @ P)
+            print(f"  ||[n_d, P]|| = {com_nd:.3f} (nonzero);  ||[P n_d P, P L^2 P]|| = {com_res:.1e};"
+                  f"  Var n_d of the P n_d P eigenvectors = {np.round(np.maximum(vn, 0), 3)}")
+            ok &= com_nd > 0.1 and com_res < 1e-9
             ok &= np.diff(np.sort(wn)).min() > 1e-3 and abs(ov_u5 - 1) < 1e-10
             ok &= np.allclose(np.maximum(vc, 0), res, atol=1e-8)
         i = j + 1
